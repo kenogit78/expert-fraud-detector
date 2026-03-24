@@ -1,5 +1,22 @@
 # Expert Fraud Detector (POC)
 
+For the **strategy memo** (feature thesis, RL framing, ground truth, live bonus) aligned to the Sterling Code take-home, see **`STRATEGY_MEMO.md`** (under 500 words).
+
+## Submission (Sterling Code take-home)
+
+Do this **yourself** (this repo cannot send mail for you):
+
+1. **Fill in your name** at the top of `STRATEGY_MEMO.md` (replace the author placeholder).
+2. **Push this project to GitHub** (or similar) and confirm the link is public or accessible to the employer.
+3. **Email** **hr@sterlingcode.org** with:
+   - **Final report:** attach or paste **`STRATEGY_MEMO.md`** (or export to PDF if you prefer one file).
+   - **GitHub link** to this repository in the body of the email.
+4. **Bonus:** Optional **Loom** walkthrough of your reasoning and a quick code tour—in your own words; no need to show every file.
+
+**Human-first:** Reread the memo once in your voice; the prioritization lines (especially **why** a few signals beat a large feature dump) should sound like **your** judgment. The implementation already favors **few, high-leverage** signals over volume.
+
+---
+
 This project is a proof-of-concept **reinforcement learning** pipeline that simulates a multi-round “technical interview” over synthetic candidate profiles. A **PPO** policy learns when to gather more signal (`ask_followup`), clear someone (`pass`), escalate to a human, or **flag** likely fraud. The goal is not to score “correct answers,” but to **combine behavioral and profile-shape features** that separate synthetic honest experts from synthetic impostors—extensible later to live signals (see `bonus/multimodal_evaluator.py`).
 
 ## Four fraud signals (intuition, not just definitions)
@@ -29,8 +46,8 @@ The observation vector encodes several features; the four **core fraud signals**
 
 ```bash
 cd expert_fraud_detector
-python3.12 -m venv venv312
-source venv312/bin/activate   # Windows: venv312\Scripts\activate
+python3.12 -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
 ```
